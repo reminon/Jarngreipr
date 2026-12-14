@@ -94,8 +94,9 @@ internal fun ThemePictureLayer(
     var index by remember(paths) { mutableIntStateOf(0) }
     val path = paths.getOrNull(index) ?: return
     val context = LocalContext.current
-    val request = remember(context, path, decodeCap) {
-        themeImageBuilder(context, path)
+    val animate = !JarnTheme.motion.reduced
+    val request = remember(context, path, decodeCap, animate) {
+        themeImageBuilder(context, path, animate)
             .apply { decodeCap?.let { size(it.width, it.height) } }
             .build()
     }

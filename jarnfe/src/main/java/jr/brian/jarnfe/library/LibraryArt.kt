@@ -157,10 +157,11 @@ private fun rememberStillImage(path: String): ImageRequest {
 }
 
 /**
- * A theme's own picture. Animated WebP and GIF play; everything else decodes as [stillImageBuilder] does.
+ * A theme's own picture. With [animate], animated WebP and GIF play; everything else, and every picture
+ * without it, decodes as [stillImageBuilder] does.
  */
-internal fun themeImageBuilder(context: Context, path: String): ImageRequest.Builder =
-    if (ANIMATED_SUFFIXES.any { path.endsWith(it, ignoreCase = true) }) {
+internal fun themeImageBuilder(context: Context, path: String, animate: Boolean): ImageRequest.Builder =
+    if (animate && ANIMATED_SUFFIXES.any { path.endsWith(it, ignoreCase = true) }) {
         ImageRequest.Builder(context).data(path).decoderFactory(ImageDecoderDecoder.Factory())
     } else {
         stillImageBuilder(context, path)
