@@ -121,7 +121,7 @@ sealed interface ThemePrimary {
          * before it, as ES-DE's `itemRotation`. Null or 0 keeps a straight column.
          */
         val wheelRotation: Float? = null,
-        /** The wheel's hub across the centered item: 0 its left edge, 1 its right, negative off to the left. */
+        /** The wheel's hub across the centered item: 0 its left edge, 1 its right; beyond either for a far hub. */
         val wheelOriginX: Float? = null,
     ) : ThemePrimary
 

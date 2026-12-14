@@ -85,14 +85,17 @@ internal data class LibraryShelfGeometry(
         if (narrow && !vertical) widthFraction * SHELF_NARROW_GROWTH else widthFraction
 }
 
-/** Slots turn [degrees] apart about a hub [originX] card widths right of the card's left edge. */
+/**
+ * Slots turn [degrees] apart about a hub [originX] card widths right of the card's left edge.
+ * A hub past the right edge needs negative degrees to keep later slots below.
+ */
 internal data class ShelfWheel(val degrees: Float, val originX: Float)
 
 /** The wheel a theme asks for, only on a [vertical] shelf and only when its numbers are usable. */
 internal fun shelfWheel(vertical: Boolean, degrees: Float?, originX: Float?): ShelfWheel? {
     if (!vertical || degrees == null || originX == null) return null
     if (!degrees.isFinite() || !originX.isFinite() || degrees == 0f) return null
-    return ShelfWheel(degrees.coerceIn(-45f, 45f), originX.coerceIn(-20f, 0f))
+    return ShelfWheel(degrees.coerceIn(-45f, 45f), originX.coerceIn(-20f, 21f))
 }
 
 /** Jarn's own shelf geometry, from the approved "Carousel A, Shelf" mockup. */
