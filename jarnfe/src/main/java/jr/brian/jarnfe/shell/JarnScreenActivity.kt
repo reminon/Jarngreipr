@@ -141,6 +141,7 @@ abstract class JarnScreenActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        JarnIdle.onInput()
         JarnHomeEntry.onWindowResumed(screen)
         JarnNowPlaying.onWindowResumed(screen)
         jarnPlaySessionsOrNull()?.onWindowResumed(screen.name)
@@ -165,6 +166,7 @@ abstract class JarnScreenActivity : ComponentActivity() {
 
     @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        JarnIdle.onInput()
         val handled = routeKeyEvent(event)
         if (jarnKeyEndsTouchMode(event.keyCode, event.action)) endTouchModeOnActiveWindow()
         return handled
@@ -228,11 +230,15 @@ abstract class JarnScreenActivity : ComponentActivity() {
     /** Sticks reach a layer that opted in; otherwise Android turns them into D-pad keys as before. */
     override fun dispatchGenericMotionEvent(event: MotionEvent): Boolean {
         if (JarnSplash.isPlaying) return super.dispatchGenericMotionEvent(event)
-        if (event.jarnStickRaw()?.endsTouchMode() == true) endTouchModeOnActiveWindow()
+        if (event.jarnStickRaw()?.endsTouchMode() == true) {
+            JarnIdle.onInput()
+            endTouchModeOnActiveWindow()
+        }
         return JarnInput.dispatch(event) || super.dispatchGenericMotionEvent(event)
     }
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        JarnIdle.onInput()
         if (JarnSplash.isPlaying) {
             if (event.actionMasked == MotionEvent.ACTION_DOWN) JarnSplash.finish()
             return true

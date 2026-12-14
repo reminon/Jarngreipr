@@ -19,6 +19,7 @@ import jr.brian.core.model.theme.forArea
 import jr.brian.core.ui.theme.JarnTheme
 import jr.brian.frontend.look.JarnBrowseView
 import jr.brian.jarnfe.themekit.FocusedItem
+import jr.brian.jarnfe.shell.jarnBurnInOrbit
 import jr.brian.jarnfe.themekit.JarnThemeDecorView
 import jr.brian.jarnfe.themekit.JarnThemeLayout
 import jr.brian.jarnfe.themekit.LocalThemeArtLook
@@ -77,7 +78,7 @@ internal fun LibraryThemedBrowse(
         val pins = shown.theme.pinsFor(kind.themeView)
         val headerInPrimary = shown.theme.pins.containsKey(kind.themeView)
         CompositionLocalProvider(LocalLibraryHeaderInPrimary provides headerInPrimary) {
-            Box(Modifier.fillMaxSize()) {
+            Box(Modifier.fillMaxSize().jarnBurnInOrbit()) {
                 val placed = if (!headerInPrimary && header != null) spec.clearingHeaderBand() else spec
                 LibraryAreaView(placed) { view ->
                     val primary: @Composable () -> Unit = { LibraryThemePrimary(view.primary, pins, kind, cellMinSize, LibraryPrimaryRenderers(grid, shelf, list, lanes, drum)) }

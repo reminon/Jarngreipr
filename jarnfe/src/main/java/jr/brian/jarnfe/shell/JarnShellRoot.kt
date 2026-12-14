@@ -15,6 +15,8 @@ import jr.brian.core.ui.theme.JarnTheme
 import jr.brian.core.ui.theme.LocalJarnFocusFloatAllowed
 import jr.brian.jarnfe.deck.DeckScreen
 import jr.brian.jarnfe.deck.NowPlayingSlot
+import jr.brian.jarnfe.deck.nowPlayingRole
+import jr.brian.jarnfe.deck.rememberNowPlayingPrefs
 import jr.brian.jarnfe.firstrun.JarnFirstRunScreen
 import jr.brian.jarnfe.firstrun.rememberJarnFirstRun
 import jr.brian.jarnfe.library.JarnEsdeRomsNoticeHost
@@ -71,7 +73,9 @@ internal fun JarnShellRoot(screen: JarnScreen) {
                 val spotlit = screen == JarnScreen.Stage && SpotlightBoard.showing
                 val dimTarget = jarnDimTarget(switchCue, state.isLit(screen), state.settingsOnDeck, spotlit)
                 val dim = rememberJarnScreenDim(dimTarget)
-                Box(Modifier.fillMaxSize().jarnScreenDim(dim).jarnScreenTag(screen)) {
+                // Now Playing has its own dim setting, so the idle dim leaves that screen alone.
+                val idleDim = rememberJarnIdleDim(nowPlayingRole(state, rememberNowPlayingPrefs()) != screen)
+                Box(Modifier.fillMaxSize().jarnScreenDim(dim).jarnScreenDim(idleDim, IDLE_DIM_ALPHA).jarnScreenTag(screen)) {
                     when {
                         firstRun?.coversShell(state.stageRoute) == true -> JarnFirstRunScreen(screen, state, firstRun)
                         else -> NowPlayingSlot(screen, state) {
