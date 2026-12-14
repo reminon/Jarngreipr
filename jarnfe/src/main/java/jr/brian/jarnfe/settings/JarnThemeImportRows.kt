@@ -34,6 +34,7 @@ import jr.brian.frontend.look.esde.EsdeTranslateOptions
 import jr.brian.frontend.look.esde.selectionFor
 import jr.brian.frontend.look.themes.EsdeThemeScan
 import jr.brian.frontend.look.themes.EsdeThemeUpdate
+import jr.brian.frontend.look.themes.ThemeIdClash
 import jr.brian.frontend.look.themes.ThemeImportResult
 import jr.brian.frontend.look.themes.readEsdeThemeStamp
 import jr.brian.jarnfe.themes.JarnEsdeThemeReads
@@ -220,7 +221,8 @@ private fun ThemeFileRow() {
     val pick = rememberThemeFilePicker { uri ->
         val importer = context.jarnThemeImportOrNull()?.jarnThemeFileImporter ?: return@rememberThemeFilePicker
         scope.launch {
-            val result = importer.import(uri)
+            // Loading a newer file of a theme updates it instead of piling up copies.
+            val result = importer.import(uri, ThemeIdClash.Replace)
             if (result is ThemeImportResult.Installed) JarnImportedThemes.refresh(context.jarnThemesRoot())
             JarnNotices.show(themeImportMessage(result) ?: R.string.jarnfe_theme_file_added)
         }
