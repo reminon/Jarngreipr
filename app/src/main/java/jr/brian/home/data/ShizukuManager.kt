@@ -27,6 +27,7 @@ class ShizukuManager @Inject constructor() {
     val isShizukuPermissionGranted: StateFlow<Boolean> = _isShizukuPermissionGranted.asStateFlow()
     
     private var shellService: IShellService? = null
+    private var initialized = false
     
     private val binderReceivedListener = Shizuku.OnBinderReceivedListener {
         checkShizukuPermission()
@@ -69,6 +70,8 @@ class ShizukuManager @Inject constructor() {
      * Initialize Shizuku listeners. Call this when the app starts.
      */
     fun initialize() {
+        if (initialized) return
+        initialized = true
         try {
             Shizuku.addBinderReceivedListener(binderReceivedListener)
             Shizuku.addBinderDeadListener(binderDeadListener)
@@ -93,6 +96,7 @@ class ShizukuManager @Inject constructor() {
      */
     fun cleanup() {
         try {
+            initialized = false
             unbindShellService()
             Shizuku.removeBinderReceivedListener(binderReceivedListener)
             Shizuku.removeBinderDeadListener(binderDeadListener)

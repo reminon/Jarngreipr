@@ -359,6 +359,9 @@ class JarngreiprApplication :
     @Inject
     lateinit var tileRemovalRecovery: JarnTileRemovalRecovery
 
+    @Inject
+    lateinit var thorVolumeMirror: jr.brian.home.jarn.ThorVolumeMirror
+
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder()
             .setWorkerFactory(hiltWorkerFactory)
@@ -369,6 +372,7 @@ class JarngreiprApplication :
         CrashLogger.initialize(this)
         restoreHomeInterceptionKeepAlive()
         prewarmSingletons()
+        if (ThorDetection.isThor()) thorVolumeMirror.start(this)
         // Phase 5: wire FrontendCommand.SwapScreens → persisted
         // assignment flip + re-route. Kept alive for the lifetime of
         // the Application.
