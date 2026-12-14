@@ -31,6 +31,7 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.KeyEvent
 import androidx.compose.ui.input.key.KeyEventType
@@ -44,6 +45,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import jr.brian.core.model.MediaKind
 import jr.brian.core.model.theme.SystemArtKind
 import jr.brian.core.model.theme.ThemeFit
 import jr.brian.core.ui.focus.LocalJarnTabsFocus
@@ -71,6 +73,7 @@ internal class LibraryShelfSlotCard(
     val artFit: ThemeFit? = null,
     val artKind: SystemArtKind? = null,
     val plate: Boolean = true,
+    val gameArt: MediaKind? = null,
 )
 
 /**
@@ -368,20 +371,25 @@ private fun BoxScope.ShelfSlot(
     val geometry = metrics.geometry
     val alongPx = with(density) { if (geometry.vertical) metrics.height.toPx() else widthPx }
     val alongCardPx = with(density) { if (geometry.vertical) metrics.cardHeight.toPx() else cardPx }
-    val targetX = shelfSlotX(distance, alongPx, geometry, alongCardPx, minGapPx)
+    val wheel = geometry.wheel
+    // On a wheel every card starts at the center and the turn about the hub carries it out.
+    val targetX = if (wheel != null) 0f else shelfSlotX(distance, alongPx, geometry, alongCardPx, minGapPx)
+    val targetTurn = if (wheel != null) distance * wheel.degrees else 0f
+    val turn = remember { Animatable(targetTurn) }
     val targetScale = shelfSlotScale(distance, geometry)
     val targetAlpha = shelfSlotAlpha(distance, geometry.neighborsBefore, geometry.neighborsAfter)
     val x = remember { Animatable(targetX) }
     val scale = remember { Animatable(targetScale) }
     val alpha = remember { Animatable(targetAlpha) }
     val motion by rememberUpdatedState(JarnTheme.motion)
-    val slot by rememberUpdatedState(ShelfSlotTarget(distance, targetX, targetScale, targetAlpha))
+    val slot by rememberUpdatedState(ShelfSlotTarget(distance, targetX, targetScale, targetAlpha, targetTurn))
     LaunchedEffect(x, scale, alpha) {
         var previous: Int? = null
         snapshotFlow { slot }.collect { next ->
             val snap = motion.reduced || shelfSlotJumps(previous, next.distance)
             previous = next.distance
             launch { x.glideTo(next.x, snap, motion.glide(SHELF_SETTLED_PX)) }
+            launch { turn.glideTo(next.turn, snap, motion.glide(SHELF_SETTLED_PX)) }
             launch { scale.glideTo(next.scale, snap, motion.glide(SHELF_SETTLED_FRACTION)) }
             launch { alpha.glideTo(next.alpha, snap, motion.glide(SHELF_SETTLED_FRACTION)) }
         }
@@ -395,6 +403,13 @@ private fun BoxScope.ShelfSlot(
                 if (geometry.vertical) IntOffset(0, top + x.value.roundToInt()) else IntOffset((shift + x.value).roundToInt(), top)
             }
             .zIndex((SHELF_COMPOSED_REACH - abs(distance)).toFloat())
+            // A layer of its own, so the turn's far-off hub does not move the scaling center.
+            .graphicsLayer {
+                if (wheel != null) {
+                    transformOrigin = TransformOrigin(wheel.originX, 0.5f)
+                    rotationZ = turn.value
+                }
+            }
             .graphicsLayer {
                 scaleX = scale.value
                 scaleY = scale.value
@@ -414,13 +429,14 @@ private fun BoxScope.ShelfSlot(
                     artFit = geometry.artFit,
                     artKind = geometry.artKind,
                     plate = geometry.plate,
+                    gameArt = geometry.gameArt,
                 ),
             )
         }
     }
 }
 
-private data class ShelfSlotTarget(val distance: Int, val x: Float, val scale: Float, val alpha: Float)
+private data class ShelfSlotTarget(val distance: Int, val x: Float, val scale: Float, val alpha: Float, val turn: Float)
 
 /**
  * A step keeps the speed of the one before it, so holding a direction slides the row steadily. The

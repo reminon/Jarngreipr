@@ -156,4 +156,6 @@
     <!-- A Look card while a layout with its own colors is active -->
     <string name="jarnfe_look_own_colors_note">Your layout uses its own colors. The Look you pick here shows with layouts that follow the Look.</string>
     <string name="jarnfe_look_saved_for_later">Look saved. Your layout keeps its own colors.</string>
+    <string name="jarnfe_theme_system_videos">System videos folder</string>
+    <string name="jarnfe_theme_system_videos_hint">For themes that play a video for each system</string>
 </resources>

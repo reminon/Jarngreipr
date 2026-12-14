@@ -16,6 +16,8 @@ data class JarnLibrarySystem(
     val playtimeMinutes: Long = 0,
     /** The image picked for this system's Now page. Wins over its art when it can be read. */
     val nowBackgroundPath: String? = null,
+    /** The active theme's video for this system, relative to the system videos folder. */
+    val themeVideo: String? = null,
 )
 
 /** Every field is optional because scraped metadata is often partial. Blank values are not shown. */

@@ -291,7 +291,10 @@ private fun gameShelfContent(library: JarnLibraryStore) = LibraryShelfContent<Ja
     caption = { playSummary(it.metadata) },
     art = { LibraryCoverArt(it) },
     card = { game, slot ->
-        LibraryGameTile(
+        val media = slot.gameArt
+        if (media != null) {
+            LibraryShelfMedia(game, media, slot)
+        } else LibraryGameTile(
             game = game,
             onClick = slot.onClick,
             modifier = slot.modifier.fillMaxWidth(),

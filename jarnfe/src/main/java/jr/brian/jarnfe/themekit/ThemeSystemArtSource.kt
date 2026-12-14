@@ -19,8 +19,9 @@ internal class ThemeSystemArtSource(private val art: Map<String, ThemeSystemArt>
         val entry = art[system.id] ?: return system
         val logo = entry.logo?.let { themeFile(themeDir, it) }
         val background = entry.background?.let { themeFile(themeDir, it) }
-        if (logo == null && background == null) return system
-        return system.copy(artPath = background, logoPath = logo, nowBackgroundPath = background)
+        val artwork = entry.art?.let { themeFile(themeDir, it) }
+        if (logo == null && background == null && artwork == null) return system.copy(themeVideo = entry.video)
+        return system.copy(artPath = artwork ?: background, logoPath = logo, nowBackgroundPath = background, themeVideo = entry.video)
     }
 
     /** [focus] with its system, or the focused game's system, showing the theme's art. */

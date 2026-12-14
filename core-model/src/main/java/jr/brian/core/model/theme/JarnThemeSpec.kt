@@ -46,6 +46,10 @@ data class JarnThemeSpec(
 data class ThemeSystemArt(
     val logo: String? = null,
     val background: String? = null,
+    /** The system's artwork, for layers asking for `art`; without it they show [background]. */
+    val art: String? = null,
+    /** A video's path inside the player's system videos folder, which is not part of the theme file. */
+    val video: String? = null,
 )
 
 @Serializable

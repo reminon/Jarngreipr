@@ -52,6 +52,8 @@ internal fun libraryShelfGeometry(
         plate = primary.itemPlate,
         pitchFraction = primary.maxItemCount?.takeIf { it.isFinite() && it >= 1f }?.let { 1f / it },
         stacks = primary.spine?.let(::libraryStacksLook),
+        wheel = shelfWheel(vertical, primary.wheelRotation, primary.wheelOriginX),
+        gameArt = (primary.art as? ThemePicture.GameMedia)?.kind?.takeIf { kind == LibraryShelfKind.Games },
     )
 }
 

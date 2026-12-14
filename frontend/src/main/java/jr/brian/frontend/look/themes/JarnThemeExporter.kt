@@ -107,7 +107,7 @@ internal fun themeFilePaths(spec: JarnThemeSpec): Set<String> {
             style?.font?.let { paths += it }
         }
     }
-    spec.systemArt.values.forEach { art -> listOfNotNull(art.logo, art.background).forEach { paths += it } }
+    spec.systemArt.values.forEach { art -> listOfNotNull(art.logo, art.background, art.art).forEach { paths += it } }
     return paths
 }
 

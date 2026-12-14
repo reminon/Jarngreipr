@@ -1,6 +1,7 @@
 package jr.brian.jarnfe.library
 
 import androidx.compose.ui.input.key.Key
+import jr.brian.core.model.MediaKind
 import jr.brian.core.model.theme.SystemArtKind
 import jr.brian.core.model.theme.ThemeFit
 import jr.brian.core.ui.focus.jarnFocusBorderReach
@@ -69,6 +70,9 @@ internal data class LibraryShelfGeometry(
     val plate: Boolean = true,
     val pitchFraction: Float? = null,
     val stacks: LibraryStacksLook? = null,
+    val wheel: ShelfWheel? = null,
+    /** The game media a theme's cards show instead of the cover. */
+    val gameArt: MediaKind? = null,
 ) {
     /** The card's width over height on a [width] by [height] shelf. */
     fun cardAspect(width: Float, height: Float, narrow: Boolean): Float {
@@ -79,6 +83,16 @@ internal data class LibraryShelfGeometry(
 
     fun cardWidthFraction(narrow: Boolean): Float =
         if (narrow && !vertical) widthFraction * SHELF_NARROW_GROWTH else widthFraction
+}
+
+/** Slots turn [degrees] apart about a hub [originX] card widths right of the card's left edge. */
+internal data class ShelfWheel(val degrees: Float, val originX: Float)
+
+/** The wheel a theme asks for, only on a [vertical] shelf and only when its numbers are usable. */
+internal fun shelfWheel(vertical: Boolean, degrees: Float?, originX: Float?): ShelfWheel? {
+    if (!vertical || degrees == null || originX == null) return null
+    if (!degrees.isFinite() || !originX.isFinite() || degrees == 0f) return null
+    return ShelfWheel(degrees.coerceIn(-45f, 45f), originX.coerceIn(-20f, 0f))
 }
 
 /** Jarn's own shelf geometry, from the approved "Carousel A, Shelf" mockup. */
@@ -167,7 +181,8 @@ internal fun LibraryShelfGeometry.withNeighborsThatFit(
     center: Float = along / 2,
 ): LibraryShelfGeometry {
     if (!shelfClipsSides) {
-        if (!vertical) return this
+        // A wheel's items sit along its arc, so the theme's own counts stand.
+        if (!vertical || wheel != null) return this
         fun fitting(count: Int, room: Float) = (1..count).takeWhile { slot ->
             abs(shelfSlotX(slot, along, this, card, minGap)) + card * neighborScale / 2 <= room
         }.size

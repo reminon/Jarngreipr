@@ -4,6 +4,8 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -47,6 +49,7 @@ import jr.brian.jarnfe.themes.EsdeImportStep
 import jr.brian.jarnfe.themes.JarnEsdeThemeImportFlow
 import jr.brian.jarnfe.themes.JarnEsdeThemeUpdatePending
 import jr.brian.jarnfe.themes.JarnImportedThemes
+import jr.brian.jarnfe.themes.JarnSystemVideos
 import jr.brian.jarnfe.themes.JarnThemeCopyScriptView
 import jr.brian.jarnfe.themes.JarnThemeChoice
 import jr.brian.jarnfe.themes.applyThemeChoice
@@ -100,6 +103,23 @@ internal fun JarnThemeImportRows(store: JarnLookStore, saved: JarnThemeChoice, o
     }
     JarnCopyScriptRow(onOpenCopyScript)
     ThemeFileRow()
+    SystemVideosRow()
+}
+
+@Composable
+private fun SystemVideosRow() {
+    val context = LocalContext.current
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+        uri?.let { JarnSystemVideos.setFolder(context, it) }
+    }
+    val folder = JarnSystemVideos.folder(context)
+    JarnNavigateRow(
+        label = stringResource(R.string.jarnfe_theme_system_videos),
+        onClick = { runCatching { launcher.launch(null) } },
+        modifier = Modifier.fillMaxWidth(),
+        supporting = folder?.let(JarnSystemVideos::folderName)
+            ?: stringResource(R.string.jarnfe_theme_system_videos_hint),
+    )
 }
 
 @Composable

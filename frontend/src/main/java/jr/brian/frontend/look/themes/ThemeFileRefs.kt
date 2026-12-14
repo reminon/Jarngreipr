@@ -68,9 +68,11 @@ internal fun checkFileRefs(spec: JarnThemeSpec, assets: Map<String, ThemeAssetKi
             ThemeSystemArt(
                 logo = art.logo?.takeIf { ok(it, ThemeAssetKind.Image) },
                 background = art.background?.takeIf { ok(it, ThemeAssetKind.Image) },
+                art = art.art?.takeIf { ok(it, ThemeAssetKind.Image) },
+                video = art.video,
             )
         }
-        .filterValues { it.logo != null || it.background != null }
+        .filterValues { it.logo != null || it.background != null || it.art != null || it.video != null }
     val checked = spec.copy(
         tokens = spec.tokens.copy(type = checkedType),
         views = spec.views.copy(systems = spec.views.systems?.checked(), games = spec.views.games?.checked()),

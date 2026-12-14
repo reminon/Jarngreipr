@@ -116,6 +116,13 @@ sealed interface ThemePrimary {
         val maxItemCount: Float? = null,
         /** Draws the items as box spines that turn to face you on focus (Stacks); null keeps flat cards. */
         val spine: ThemeShelfSpine? = null,
+        /**
+         * Draws a [ThemeAxis.Vertical] shelf as a wheel: degrees each slot turns from the one
+         * before it, as ES-DE's `itemRotation`. Null or 0 keeps a straight column.
+         */
+        val wheelRotation: Float? = null,
+        /** The wheel's hub across the centered item: 0 its left edge, 1 its right, negative off to the left. */
+        val wheelOriginX: Float? = null,
     ) : ThemePrimary
 
     @Serializable
