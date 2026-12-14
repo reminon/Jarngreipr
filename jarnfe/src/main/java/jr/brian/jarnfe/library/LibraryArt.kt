@@ -157,19 +157,14 @@ private fun rememberStillImage(path: String): ImageRequest {
 }
 
 /**
- * A theme's own picture. With [animate], animated WebP and GIF play; everything else, and every picture
- * without it, decodes as [stillImageBuilder] does.
+ * A theme's own picture. Animated WebP and GIF play; everything else decodes as [stillImageBuilder] does.
  */
-internal fun themeImageBuilder(context: Context, path: String, animate: Boolean): ImageRequest.Builder {
-    if (ANIMATED_SUFFIXES.none { path.endsWith(it, ignoreCase = true) }) return stillImageBuilder(context, path)
-    // Each form has its own cache key: a cached first frame must never stand in for the animation.
-    return if (animate) {
+internal fun themeImageBuilder(context: Context, path: String): ImageRequest.Builder =
+    if (ANIMATED_SUFFIXES.any { path.endsWith(it, ignoreCase = true) }) {
         ImageRequest.Builder(context).data(path).decoderFactory(ImageDecoderDecoder.Factory())
-            .memoryCacheKey("theme-animated:$path")
     } else {
-        stillImageBuilder(context, path).memoryCacheKey("theme-still:$path")
+        stillImageBuilder(context, path)
     }
-}
 
 private val ANIMATED_SUFFIXES = listOf(".webp", ".gif")
 
