@@ -19,6 +19,7 @@ import androidx.compose.ui.semantics.semantics
 import jr.brian.core.model.MediaKind
 import jr.brian.core.ui.components.JarnText
 import jr.brian.core.ui.theme.JarnTheme
+import jr.brian.jarnfe.themekit.themeArt
 
 /**
  * A game on a shelf as one piece of its media (a wheel of marquees), bare with no card behind it.

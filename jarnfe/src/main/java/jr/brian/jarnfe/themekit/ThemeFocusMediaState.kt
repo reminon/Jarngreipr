@@ -50,7 +50,7 @@ internal fun rememberThemeFocusMedia(settled: FocusedItem): ThemeFocusMedia {
     return remember(media, hidden) { media.without(hidden) }
 }
 
-private fun JarnLibraryData.themeArt(gameKey: String): Flow<GameArt> = flow {
+internal fun JarnLibraryData.themeArt(gameKey: String): Flow<GameArt> = flow {
     val game = findGame(gameKey)
     if (game == null) emit(GameArt()) else emitAll(art(game))
 }.catch { emit(GameArt()) }
