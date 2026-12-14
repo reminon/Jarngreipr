@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import coil.decode.BitmapFactoryDecoder
 import coil.decode.ImageDecoderDecoder
 import coil.decode.SvgDecoder
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -18,6 +19,16 @@ class ThemeImageBuilderTest {
         themeImageBuilder(ApplicationProvider.getApplicationContext<Application>(), path, animate)
             .build()
             .decoderFactory
+
+    private fun cacheKey(path: String, animate: Boolean) =
+        themeImageBuilder(ApplicationProvider.getApplicationContext<Application>(), path, animate)
+            .build()
+            .memoryCacheKey
+
+    @Test
+    fun `a still frame never answers for the animation`() {
+        assertNotEquals(cacheKey("/t/neon.webp", animate = true), cacheKey("/t/neon.webp", animate = false))
+    }
 
     @Test
     fun `animated formats use the animating decoder`() {

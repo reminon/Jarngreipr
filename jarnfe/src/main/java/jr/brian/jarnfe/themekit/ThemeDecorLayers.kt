@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -100,13 +101,16 @@ internal fun ThemePictureLayer(
             .apply { decodeCap?.let { size(it.width, it.height) } }
             .build()
     }
-    LibraryFreshImage(
-        path = path,
-        model = request,
-        modifier = Modifier.fillMaxSize().clip(corner.shape()).themeTint(tint),
-        contentScale = fit.contentScale,
-        onFailed = { index++ },
-    )
+    // A new painter when motion changes: the old one can keep showing what it first loaded.
+    key(animate) {
+        LibraryFreshImage(
+            path = path,
+            model = request,
+            modifier = Modifier.fillMaxSize().clip(corner.shape()).themeTint(tint),
+            contentScale = fit.contentScale,
+            onFailed = { index++ },
+        )
+    }
 }
 
 /** A text layer's role, its color role and, for text set into a theme picture's slot, the theme's own color. */
