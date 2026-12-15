@@ -18,6 +18,8 @@ data class JarnLibrarySystem(
     val nowBackgroundPath: String? = null,
     /** The active theme's video for this system, relative to the system videos folder. */
     val themeVideo: String? = null,
+    /** The active theme's named pictures of this system, as file paths. */
+    val themeExtras: Map<String, String> = emptyMap(),
 )
 
 /** Every field is optional because scraped metadata is often partial. Blank values are not shown. */

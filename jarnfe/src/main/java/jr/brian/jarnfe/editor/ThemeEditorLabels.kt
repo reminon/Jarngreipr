@@ -86,6 +86,7 @@ internal val ThemePicture?.labelRes: Int
             SystemArtKind.Logo -> R.string.jarnfe_editor_system_logo
             SystemArtKind.Background -> R.string.jarnfe_settings_system_background
         }
+        is ThemePicture.SystemExtra -> R.string.jarnfe_editor_system_extra
         is ThemePicture.GameMedia -> kind.labelRes
     }
 

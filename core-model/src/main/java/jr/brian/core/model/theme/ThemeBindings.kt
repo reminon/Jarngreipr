@@ -15,6 +15,11 @@ sealed interface ThemePicture {
     @SerialName("system")
     data class SystemArt(val kind: SystemArtKind) : ThemePicture
 
+    /** A picture the theme names itself for the focused system, from [ThemeSystemArt.extra]. */
+    @Serializable
+    @SerialName("systemExtra")
+    data class SystemExtra(val name: String) : ThemePicture
+
     /** [path] is relative to the theme folder. */
     @Serializable
     @SerialName("file")

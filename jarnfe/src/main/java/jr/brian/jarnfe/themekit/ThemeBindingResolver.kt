@@ -143,6 +143,7 @@ internal fun resolveThemePicture(
             SystemArtKind.Background -> system.nowBackgroundPath.cleaned() ?: system.artPath
         }.cleaned()
     }
+    is ThemePicture.SystemExtra -> focus.system?.themeExtras?.get(source.name)
     is ThemePicture.File -> themeFile(themeDir, source.path)
 }
 

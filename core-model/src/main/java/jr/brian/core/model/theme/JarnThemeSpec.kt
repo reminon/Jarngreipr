@@ -50,6 +50,8 @@ data class ThemeSystemArt(
     val art: String? = null,
     /** A video's path inside the player's system videos folder, which is not part of the theme file. */
     val video: String? = null,
+    /** Any other pictures of the system, by the names the theme's layers ask for, such as a gamepad. */
+    val extra: Map<String, String> = emptyMap(),
 )
 
 @Serializable

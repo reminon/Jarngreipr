@@ -19,7 +19,7 @@ internal fun ThemeDecorFocus.currentSources(sourcesFor: (String?) -> List<ThemeP
     return sources.filter { source ->
         when (source) {
             is ThemePicture.GameMedia -> gameReady
-            is ThemePicture.SystemArt -> sameSystem
+            is ThemePicture.SystemArt, is ThemePicture.SystemExtra -> sameSystem
             is ThemePicture.File -> true
         }
     }

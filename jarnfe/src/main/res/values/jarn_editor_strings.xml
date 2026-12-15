@@ -103,6 +103,7 @@
     <string name="jarnfe_editor_system_playtime">System playtime</string>
     <string name="jarnfe_editor_fixed_text">Fixed text</string>
     <string name="jarnfe_editor_system_logo">System logo</string>
+    <string name="jarnfe_editor_system_extra">Theme\'s system picture</string>
     <string name="jarnfe_editor_theme_file">Theme picture</string>
     <string name="jarnfe_editor_color_bg">Background</string>
     <string name="jarnfe_editor_color_surface">Panel</string>

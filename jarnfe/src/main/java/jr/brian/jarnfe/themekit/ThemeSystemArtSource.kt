@@ -20,8 +20,10 @@ internal class ThemeSystemArtSource(private val art: Map<String, ThemeSystemArt>
         val logo = entry.logo?.let { themeFile(themeDir, it) }
         val background = entry.background?.let { themeFile(themeDir, it) }
         val artwork = entry.art?.let { themeFile(themeDir, it) }
-        if (logo == null && background == null && artwork == null) return system.copy(themeVideo = entry.video)
-        return system.copy(artPath = artwork ?: background, logoPath = logo, nowBackgroundPath = background, themeVideo = entry.video)
+        val extras = entry.extra.mapNotNull { (name, path) -> themeFile(themeDir, path)?.let { name to it } }.toMap()
+        val themed = system.copy(themeVideo = entry.video, themeExtras = extras)
+        if (logo == null && background == null && artwork == null) return if (themed == system) system else themed
+        return themed.copy(artPath = artwork ?: background, logoPath = logo, nowBackgroundPath = background)
     }
 
     /** [focus] with its system, or the focused game's system, showing the theme's art. */

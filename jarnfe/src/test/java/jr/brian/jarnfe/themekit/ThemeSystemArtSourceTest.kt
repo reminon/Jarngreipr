@@ -55,6 +55,16 @@ class ThemeSystemArtSourceTest {
     }
 
     @Test
+    fun `named pictures are added without replacing Jarn's art`() {
+        val dir = temp.newFolder("theme")
+        val source = ThemeSystemArtSource(mapOf("snes" to ThemeSystemArt(extra = mapOf("controller" to "pads/snes.png"))), dir)
+        val themed = source.apply(snes)
+        assertEquals(dir.canonicalFile.resolve("pads/snes.png").path, themed.themeExtras["controller"])
+        assertEquals(snes.logoPath, themed.logoPath)
+        assertEquals(snes.artPath, themed.artPath)
+    }
+
+    @Test
     fun `a focused game reads its system through the theme`() {
         val dir = temp.newFolder("theme")
         val source = ThemeSystemArtSource(mapOf("snes" to ThemeSystemArt(logo = "l.svg")), dir)
